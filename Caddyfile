@@ -1,0 +1,19 @@
+{$APP_DOMAIN} {
+	handle /.well-known/acme-challenge/* {
+		root * /var/www/certbot
+		file_server
+	}
+
+	@peerAllowed {
+		path /peerjs /peerjs/*
+		header Origin {$GITHUB_PAGES_ORIGIN}
+	}
+	reverse_proxy @peerAllowed peer:9000
+
+	@peer path /peerjs /peerjs/*
+	respond @peer 403
+
+	@api path /api/*
+	reverse_proxy @api api:8080
+	respond 404
+}

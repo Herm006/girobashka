@@ -1,0 +1,17 @@
+{
+  "name": "girobashka-multiplayer",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start:api": "node api.js",
+    "start:peer": "node peer.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "peer": "1.0.2"
+  }
+}
